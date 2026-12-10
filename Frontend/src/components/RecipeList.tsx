@@ -1,38 +1,24 @@
-    import RecipeCard from "./RecipeCard";
+import RecipeCard from "./RecipeCard";
+import { Container, Grid } from "@mui/material";
+import type { Recipe } from "../models/recipe";
 
-    const RecipeList = ()  => {
-        return(
-            <>
-    <RecipeCard
-        title="Pancakes moelleux"
-        imageUrl="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800"
-        description="Des pancakes épais et aérés pour un brunch réussi."
-        duration={30}
-        difficulty={1}
-    />
+interface RecipeListProps {
+  recipes: Recipe[];
+  onDelete: (id: number) => void;
+  favoriteIds : number[];
+  onToggleFavorite : (id : number) => void;
+}
 
-    <RecipeCard
-        title="Soupe de potiron"
-        imageUrl="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=800"
-        description="Un velouté d'automne tout doux, parfait avec des croûtons."
-        duration={45}
-        difficulty={2}
-    />
+const RecipeList = ({recipes, onDelete, favoriteIds, onToggleFavorite} : RecipeListProps) => (
+  <Container maxWidth="lg">
+    <Grid container spacing={2}>
+      {recipes.map((recipe) => (
+        <Grid key={recipe.id} size={{ xs: 12, sm: 6, md: 4 }}>
+          <RecipeCard recipe={recipe} onDelete={onDelete} favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite}/>
+        </Grid>
+      ))}
+    </Grid>
+  </Container>
+);
 
-    <RecipeCard
-        title="Boeuf bourguignon"
-        imageUrl="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=800"
-        description="Le classique du dimanche, qui mijote longtemps."
-        duration={60}
-        difficulty={4}
-    />
-            
-            </>
-
-        );
-    };
-
-    export default RecipeList;
-
-
-
+export default RecipeList;
