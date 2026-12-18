@@ -2,6 +2,7 @@ import { Card, CardActions, CardContent, Button, Typography, Rating, Chip, Box, 
 import type { Recipe } from "../models/recipe";
 import { categories } from "../data/categories";
 import FavoriteButton from "./FavoriteButton";
+import { Link } from "react-router";
 
 interface RecipeCardProps {
   recipe : Recipe;
@@ -36,7 +37,7 @@ const RecipeCard = ({ recipe, onDelete, favoriteIds, onToggleFavorite } : Recipe
     </CardContent>
     <CardActions>
       <FavoriteButton isFavorite={favoriteIds.includes(recipe.id)} onToggle={() => onToggleFavorite(recipe.id)}/>
-      <Button size="medium">Voir la recette</Button>
+      <Button component={Link} to={`/recipes/${recipe.id}`} size="medium">Voir la recette</Button>
       <Button size="medium">Voir les details</Button>
       <Button size="medium" onClick={() => onDelete(recipe.id)}>Supprimer</Button>
     </CardActions>
