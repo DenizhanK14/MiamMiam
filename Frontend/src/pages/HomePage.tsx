@@ -13,7 +13,6 @@ interface HomePageProps {
   onToggleOnlyFavorites: () => void;
   filteredRecipes: Recipe[];
   onResetFilters: () => void;
-  onDelete: (id: number) => void;
   favoriteIds: number[];
   onToggleFavorite: (id: number) => void;
 }
@@ -21,7 +20,7 @@ interface HomePageProps {
 function HomePage({
   recherche, onRechercheChange, categoryId, onCategoryChange,
   onlyFavorites, onToggleOnlyFavorites, filteredRecipes,
-  onResetFilters, onDelete, favoriteIds, onToggleFavorite,
+  onResetFilters, favoriteIds, onToggleFavorite,
 }: HomePageProps) {
   return (
     <>
@@ -46,7 +45,6 @@ function HomePage({
       )}
       <RecipeList
         recipes={filteredRecipes}
-        onDelete={onDelete}
         favoriteIds={favoriteIds}
         onToggleFavorite={onToggleFavorite}
       />

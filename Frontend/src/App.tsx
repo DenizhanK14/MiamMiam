@@ -62,11 +62,10 @@ const App = () => {
                 onToggleOnlyFavorites={() => setOnlyFavorites(!onlyFavorites)}
                 filteredRecipes={filteredRecipes}
                 onResetFilters={resetFilters}
-                onDelete={deleteRecipe}
                 favoriteIds={favoriteIds}
                 onToggleFavorite={toggleFavorite} />}/>
               <Route path="recipes/new" element={<AddRecipePage onAdd={addRecipe} />} />
-              <Route path="recipes/:id" element={<RecipeDetailPage recipes={recipes}/>}/>
+              <Route path="recipes/:id" element={<RecipeDetailPage recipes={recipes} onDelete={deleteRecipe}/>}/>
               <Route path="*" element={<NotFoundPage/>}/>
             </Route>
         </Routes>

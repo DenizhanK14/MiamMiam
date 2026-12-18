@@ -6,12 +6,11 @@ import { Link } from "react-router";
 
 interface RecipeCardProps {
   recipe : Recipe;
-  onDelete: (id: number) => void;
   favoriteIds : number[];
   onToggleFavorite : (id : number) => void;  
 }
 
-const RecipeCard = ({ recipe, onDelete, favoriteIds, onToggleFavorite } : RecipeCardProps) => (
+const RecipeCard = ({ recipe, favoriteIds, onToggleFavorite } : RecipeCardProps) => (
   <Card sx={{ maxWidth: 345, p: 2, mt: 5, bgcolor : "#d3c095", borderRadius: 4, boxShadow: 20, border:2 }}>
     <CardContent>
       <Box sx={{paddingBlockEnd: 1}}>
@@ -39,7 +38,6 @@ const RecipeCard = ({ recipe, onDelete, favoriteIds, onToggleFavorite } : Recipe
       <FavoriteButton isFavorite={favoriteIds.includes(recipe.id)} onToggle={() => onToggleFavorite(recipe.id)}/>
       <Button component={Link} to={`/recipes/${recipe.id}`} size="medium">Voir la recette</Button>
       <Button size="medium">Voir les details</Button>
-      <Button size="medium" onClick={() => onDelete(recipe.id)}>Supprimer</Button>
     </CardActions>
   </Card>
 )
