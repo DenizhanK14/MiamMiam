@@ -30,9 +30,10 @@ const App = () => {
     setRecipes([...recipeToKeep])
   }
 
-  function addRecipe(newRecipe: NewRecipe) {
+  function addRecipe(newRecipe: NewRecipe) : number {
   const recipe: Recipe = { ...newRecipe, id: Date.now(), authorId: 1 };
   setRecipes([...recipes, recipe]);
+  return recipe.id;
   } 
 
   function resetFilters() {
