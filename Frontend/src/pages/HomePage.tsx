@@ -3,6 +3,7 @@ import type { Recipe } from "../models/recipe";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import RecipeList from "../components/RecipeList";
+import { useEffect } from "react";
 
 interface HomePageProps {
   recherche: string;
@@ -22,6 +23,11 @@ function HomePage({
   onlyFavorites, onToggleOnlyFavorites, filteredRecipes,
   onResetFilters, favoriteIds, onToggleFavorite,
 }: HomePageProps) {
+
+  useEffect(() => {
+    document.title = "MiamMiam";
+  }, []);
+
   return (
     <>
       <SearchBar value={recherche} onChange={onRechercheChange} />

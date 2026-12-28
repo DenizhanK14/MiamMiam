@@ -2,6 +2,7 @@ import type { Recipe } from "../models/recipe";
 import RecipeDetail from "../components/RecipeDetail";
 import { Link, useNavigate, useParams } from "react-router";
 import { Button, Typography } from "@mui/material";
+import { useEffect } from "react";
 
 interface RecipeDetailPageProps {
     recipes : Recipe[];
@@ -12,7 +13,14 @@ function RecipeDetailPage ({recipes, onDelete} : RecipeDetailPageProps) {
     const navigate = useNavigate();
     const {id} = useParams();
     const recipeId = Number(id);
-    const recipe = recipes.find((recipe) => recipe.id === recipeId)
+    const recipe = recipes.find((recipe) => recipe.id === recipeId);
+
+    useEffect(() => {
+
+        document.title = recipe === undefined ? `MiamMiam` : `${recipe?.title} - MiamMiam`
+
+
+    }, [recipe?.title]);
 
     return (
     <>

@@ -2,13 +2,14 @@
 import PageLayout from "./components/PageLayout";
 import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import { recipes as initialRecipes } from "./data/recipes";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Recipe, NewRecipe } from "./models/recipe";
 import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
 import AddRecipePage from "./pages/AddRecipePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import RecipeDetailPage from "./pages/RecipeDetailPage";
+import { loadFavorites, saveFavorites } from "./utils/storage";
 
 const theme = createTheme  ({
     palette: {
@@ -21,9 +22,13 @@ const App = () => {
   const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
   const [recherche, setRecherche] = useState("");
   const [categoryId, setCategoryId] = useState<number | null>(null);
-  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+  const [favoriteIds, setFavoriteIds] = useState<number[]>(loadFavorites);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const filteredRecipes = recipes.filter((recipe) => (recipe.title.toLowerCase().includes(recherche.toLowerCase()) || recipe.description.toLowerCase().includes(recherche.toLowerCase())) && (recipe.categoryId === categoryId || categoryId === null) && (!onlyFavorites || favoriteIds.includes(recipe.id)));
+
+  useEffect(() => {
+    saveFavorites(favoriteIds);
+  }, [favoriteIds]);
 
   function deleteRecipe(id: number) {
     const recipeToKeep: Recipe[] = recipes.filter((recipe) => recipe.id !== id);
