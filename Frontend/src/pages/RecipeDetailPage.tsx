@@ -1,8 +1,8 @@
 import type { Recipe } from "../models/recipe";
 import RecipeDetail from "../components/RecipeDetail";
 import { Link, useNavigate, useParams } from "react-router";
-import { Button, Typography } from "@mui/material";
-import { useEffect } from "react";
+import { Button, Stack, Typography } from "@mui/material";
+import { useEffect, useState } from "react";
 
 interface RecipeDetailPageProps {
     recipes : Recipe[];
@@ -21,6 +21,28 @@ function RecipeDetailPage ({recipes, onDelete} : RecipeDetailPageProps) {
 
 
     }, [recipe?.title]);
+    const cookTime = recipe?.cookTime ?? 0;
+    const [seconde, setSeconde] = useState(cookTime*60);
+    const [isRunning, setIsRunning] = useState(false);
+    
+    useEffect(() => {
+        if(!isRunning) {
+            return;
+        }
+
+        const intervallId = setInterval(() => {
+            setSeconde((prev) => prev - 1);
+        }, 1000)
+
+        return () => clearInterval(intervallId);
+    }, [isRunning]);
+
+    useEffect(() => {
+        if (seconde <= 0) {
+            setIsRunning(false);
+        }
+
+    }, [seconde]);
 
     return (
     <>
@@ -31,6 +53,14 @@ function RecipeDetailPage ({recipes, onDelete} : RecipeDetailPageProps) {
             :
             <>
             <Button onClick={() => navigate(-1)}>Retour</Button>
+            <Stack direction="row" spacing={1}>
+                {!isRunning ? 
+                <><Button variant="contained" onClick={() => setIsRunning(true)}>Démarrer Chrono</Button></> : 
+                <><Button variant="contained" onClick={() => setIsRunning(false)}>Arreter Chrono</Button></>
+                }
+                <Typography variant="h6">{seconde} secondes</Typography>
+                <Button variant="outlined" onClick={() => { setSeconde(cookTime*60);setIsRunning(false)}}>Réinitialiser</Button>
+            </Stack>
             <RecipeDetail recipe={recipe}/>
             <Button onClick={() => {onDelete(recipe.id); navigate("/", { replace: true})}}>Supprimer</Button></>
         }

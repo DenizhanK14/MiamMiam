@@ -21,10 +21,11 @@ const theme = createTheme  ({
 const App = () => {
   const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
   const [recherche, setRecherche] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [favoriteIds, setFavoriteIds] = useState<number[]>(loadFavorites);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const filteredRecipes = recipes.filter((recipe) => (recipe.title.toLowerCase().includes(recherche.toLowerCase()) || recipe.description.toLowerCase().includes(recherche.toLowerCase())) && (recipe.categoryId === categoryId || categoryId === null) && (!onlyFavorites || favoriteIds.includes(recipe.id)));
+  const filteredRecipes = recipes.filter((recipe) => (recipe.title.toLowerCase().includes(debouncedQuery.toLowerCase()) || recipe.description.toLowerCase().includes(debouncedQuery.toLowerCase())) && (recipe.categoryId === categoryId || categoryId === null) && (!onlyFavorites || favoriteIds.includes(recipe.id)));
 
   useEffect(() => {
     saveFavorites(favoriteIds);
@@ -53,6 +54,16 @@ const App = () => {
     )
   }
 
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedQuery(recherche);
+    }, 300)
+
+    return () => clearTimeout(timeoutId);
+  }, [recherche]);
+
+  const isSearching = recherche !== debouncedQuery;
+
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
@@ -69,7 +80,8 @@ const App = () => {
                 filteredRecipes={filteredRecipes}
                 onResetFilters={resetFilters}
                 favoriteIds={favoriteIds}
-                onToggleFavorite={toggleFavorite} />}/>
+                onToggleFavorite={toggleFavorite}
+                isSearching={isSearching} />}/>
               <Route path="recipes/new" element={<AddRecipePage onAdd={addRecipe} />} />
               <Route path="recipes/:id" element={<RecipeDetailPage recipes={recipes} onDelete={deleteRecipe}/>}/>
               <Route path="*" element={<NotFoundPage/>}/>

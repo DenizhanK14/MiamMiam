@@ -16,12 +16,13 @@ interface HomePageProps {
   onResetFilters: () => void;
   favoriteIds: number[];
   onToggleFavorite: (id: number) => void;
+  isSearching: boolean;
 }
 
 function HomePage({
   recherche, onRechercheChange, categoryId, onCategoryChange,
   onlyFavorites, onToggleOnlyFavorites, filteredRecipes,
-  onResetFilters, favoriteIds, onToggleFavorite,
+  onResetFilters, favoriteIds, onToggleFavorite, isSearching
 }: HomePageProps) {
 
   useEffect(() => {
@@ -30,7 +31,7 @@ function HomePage({
 
   return (
     <>
-      <SearchBar value={recherche} onChange={onRechercheChange} />
+      <SearchBar value={recherche} onChange={onRechercheChange} isSearching={isSearching}/>
       <CategoryFilter selectedId={categoryId} onSelect={onCategoryChange} />
       <Stack sx={{ paddingTop: 2 }}>
         <Chip
