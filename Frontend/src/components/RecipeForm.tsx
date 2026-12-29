@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { TextField, MenuItem, Rating, Button, Stack, Typography } from "@mui/material";
 import { categories } from "../data/categories";
 import type { ChangeEvent, SubmitEvent } from "react";
 import type { NewRecipe } from "../models/recipe";
-import { clearDraft, loadDraft, saveDraft } from "../utils/storage";
+import { useRecipeDraft } from "../hooks/useRecipeDraft";
 
 export const initialForm : RecipeFormData = {
     title: "",
@@ -34,7 +34,7 @@ export interface IngredientInput {
     unit: string;
 }
 
-type IngredientField = "name" | "quantity" | "unit";
+export type IngredientField = "name" | "quantity" | "unit";
 
 export interface StepInput {
     key: number;
@@ -50,10 +50,9 @@ export interface RecipeFormProps {
 
 
 const RecipeForm = ({onAdd} : RecipeFormProps) => {
-    const [form, setForm] = useState<RecipeFormData>(() => loadDraft()?.form ?? initialForm);
     const [isSubmitted, setSubmitted] = useState(false);
-    const [ingredients, setIngredients] = useState<IngredientInput[]>(() => loadDraft()?.ingredients ?? []);
-    const [steps, setSteps] = useState<StepInput[]>(() => loadDraft()?.steps ?? []);
+    const {form, ingredients, steps, removeDraft, addIngredient, removeIngredient, updateIngredient, addStep, removeStep, updateStep, setForm} = useRecipeDraft();
+    
 
     const titleError = form.title.trim().length < 3;
     const prepTimeError = Number(form.prepTime) <= 0;
@@ -65,12 +64,7 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
     const stepError = !steps.some((step) => step.text.trim() !== "");
     const recipeIsCorrect = !titleError && !prepTimeError && !cookTimeError && !servingsError && !categoryError && !ingredientError && !stepError && !difficultyError;
 
-    useEffect(() => {
-        saveDraft({form, steps, ingredients})
-    }, [form, ingredients, steps]);
-
-
-
+    
     function handleChange(event: ChangeEvent<HTMLInputElement>) {
         const { name, value } = event.target;
         setForm({ ...form, [name]: value})
@@ -96,45 +90,14 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
             }))
         };
             onAdd(recipe);
-            clearDraft();
-            setForm(initialForm);
-            setIngredients([]);
-            setSteps([]);
+            removeDraft();
             setSubmitted(false);
         }
     }
 
-    const addIngredient = () =>
-        setIngredients([...ingredients, { key: Date.now(), name: "", quantity: "", unit: "g" }]);
-
-    const removeIngredient = (key: number) =>
-        setIngredients(ingredients.filter((ingredient) => ingredient.key !== key));
-
-    const updateIngredient = (key: number, field: IngredientField, value: string) =>
-        setIngredients(
-            ingredients.map((ingredient) =>
-                ingredient.key === key ? { ...ingredient, [field]: value } : ingredient
-        )
-    );
     
-    const addStep = () =>
-        setSteps([...steps, {key: Date.now(), text: ""}]);
-
-    const removeStep = (key: number) =>
-        setSteps(steps.filter((step) => step.key !== key));
-
-    const updateStep = (key: number, field: StepField, value: string) =>
-        setSteps(
-            steps.map((step) => step.key === key ? { ...step, [field]: value} : step)
-        );
     
-    function removeDraft() {
-        clearDraft();
-        setForm(initialForm);
-        setIngredients([]);
-        setSteps([]);
-        setSubmitted(false);
-    };
+    
 
 
 
