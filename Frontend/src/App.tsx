@@ -1,6 +1,6 @@
 
 import PageLayout from "./components/PageLayout";
-import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
+import {createTheme, CssBaseline, ThemeProvider } from "@mui/material";
 import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
@@ -10,6 +10,7 @@ import RecipeDetailPage from "./pages/RecipeDetailPage";
 import { useFavorites } from "./hooks/useFavorites";
 import { useRecipes } from "./hooks/useRecipes";
 import { useDebouncedValue } from "./hooks/useDebouncedValue";
+import { useCategories } from "./hooks/useCategories";
 
 const theme = createTheme  ({
     palette: {
@@ -23,7 +24,8 @@ const App = () => {
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const { favoriteIds, toggleFavorite } = useFavorites();
-  const { deleteRecipe, addRecipe, recipes } = useRecipes();
+  const { deleteRecipe, addRecipe, recipes, loading, error } = useRecipes();
+  const {categories} = useCategories();
   const debouncedQuery = useDebouncedValue(recherche, 300);
 
   const filteredRecipes = recipes.filter((recipe) => (recipe.title.toLowerCase().includes(debouncedQuery.toLowerCase()) || recipe.description.toLowerCase().includes(debouncedQuery.toLowerCase())) && (recipe.categoryId === categoryId || categoryId === null) && (!onlyFavorites || favoriteIds.includes(recipe.id)));
@@ -53,9 +55,13 @@ const App = () => {
                 onResetFilters={resetFilters}
                 favoriteIds={favoriteIds}
                 onToggleFavorite={toggleFavorite}
-                isSearching={isSearching} />}/>
-              <Route path="recipes/new" element={<AddRecipePage onAdd={addRecipe} />} />
-              <Route path="recipes/:id" element={<RecipeDetailPage recipes={recipes} onDelete={deleteRecipe}/>}/>
+                isSearching={isSearching}
+                loading={loading}
+                error={error}
+                categories={categories}
+                />}/>
+              <Route path="recipes/new" element={<AddRecipePage onAdd={addRecipe} categories={categories} />} />
+              <Route path="recipes/:id" element={<RecipeDetailPage onDelete={deleteRecipe}/>}/>
               <Route path="*" element={<NotFoundPage/>}/>
             </Route>
         </Routes>

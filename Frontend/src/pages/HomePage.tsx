@@ -1,9 +1,10 @@
-import { Button, Chip, Stack, Typography } from "@mui/material";
+import { Alert, Button, Chip, CircularProgress, Stack, Typography } from "@mui/material";
 import type { Recipe } from "../models/recipe";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import RecipeList from "../components/RecipeList";
 import { useEffect } from "react";
+import type { Category } from "../models/category";
 
 interface HomePageProps {
   recherche: string;
@@ -17,22 +18,33 @@ interface HomePageProps {
   favoriteIds: number[];
   onToggleFavorite: (id: number) => void;
   isSearching: boolean;
+  loading: boolean;
+  error: string | null;
+  categories : Category[];
 }
 
 function HomePage({
   recherche, onRechercheChange, categoryId, onCategoryChange,
   onlyFavorites, onToggleOnlyFavorites, filteredRecipes,
-  onResetFilters, favoriteIds, onToggleFavorite, isSearching
+  onResetFilters, favoriteIds, onToggleFavorite, isSearching, loading, error, categories
 }: HomePageProps) {
 
   useEffect(() => {
     document.title = "MiamMiam";
   }, []);
 
+  if (loading) {
+    return <CircularProgress />
+  }
+
+  if(error) {
+    return <Alert severity="error">Impossible de charger les recettes : {error}</Alert>;
+  }
+
   return (
     <>
       <SearchBar value={recherche} onChange={onRechercheChange} isSearching={isSearching}/>
-      <CategoryFilter selectedId={categoryId} onSelect={onCategoryChange} />
+      <CategoryFilter selectedId={categoryId} onSelect={onCategoryChange} categories={categories} />
       <Stack sx={{ paddingTop: 2 }}>
         <Chip
           label="Favoris uniquement"
@@ -54,6 +66,7 @@ function HomePage({
         recipes={filteredRecipes}
         favoriteIds={favoriteIds}
         onToggleFavorite={onToggleFavorite}
+        categories={categories}
       />
     </>
   );

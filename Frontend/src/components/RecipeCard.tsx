@@ -1,16 +1,17 @@
 import { Card, CardActions, CardContent, Button, Typography, Rating, Chip, Box, Stack } from "@mui/material";
 import type { Recipe } from "../models/recipe";
-import { categories } from "../data/categories";
 import FavoriteButton from "./FavoriteButton";
 import { Link } from "react-router";
+import type { Category } from "../models/category";
 
 interface RecipeCardProps {
   recipe : Recipe;
   favoriteIds : number[];
-  onToggleFavorite : (id : number) => void;  
+  onToggleFavorite : (id : number) => void;
+  categories : Category[];
 }
 
-const RecipeCard = ({ recipe, favoriteIds, onToggleFavorite } : RecipeCardProps) => (
+const RecipeCard = ({ recipe, favoriteIds, onToggleFavorite, categories } : RecipeCardProps) => (
   <Card sx={{ maxWidth: 345, p: 2, mt: 5, bgcolor : "#d3c095", borderRadius: 4, boxShadow: 20, border:2 }}>
     <CardContent>
       <Box sx={{paddingBlockEnd: 1}}>

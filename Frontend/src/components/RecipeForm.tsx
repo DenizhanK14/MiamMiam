@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { TextField, MenuItem, Rating, Button, Stack, Typography } from "@mui/material";
-import { categories } from "../data/categories";
 import type { ChangeEvent, SubmitEvent } from "react";
 import type { NewRecipe } from "../models/recipe";
 import { useRecipeDraft } from "../hooks/useRecipeDraft";
+import type { Category } from "../models/category";
 
 export const initialForm : RecipeFormData = {
     title: "",
@@ -45,11 +45,12 @@ export type StepField = "text";
 
 export interface RecipeFormProps {
     onAdd : (recipe: NewRecipe) => void;
+    categories : Category[];
 
 }
 
 
-const RecipeForm = ({onAdd} : RecipeFormProps) => {
+const RecipeForm = ({onAdd, categories} : RecipeFormProps) => {
     const [isSubmitted, setSubmitted] = useState(false);
     const {form, ingredients, steps, removeDraft, addIngredient, removeIngredient, updateIngredient, addStep, removeStep, updateStep, setForm} = useRecipeDraft();
     
@@ -94,12 +95,6 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
             setSubmitted(false);
         }
     }
-
-    
-    
-    
-
-
 
     
     return (
